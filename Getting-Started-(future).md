@@ -1,5 +1,3 @@
-# Getting Started
-
 > Note: this documentation applies to the 'future' version of rethinkdb-ts-extra, currently available and in development under the `/future` import path. Import statements in code snippets don't show this, but you'll need to add the `/future` suffix unless version 0.3.
 
 This library is designed to be an almost drop-in replacement for `rethinkdb-ts`. The only difference is that the `r` object is not exported, because we need to attach some types to it before we can re-export and use it throughout your project.
