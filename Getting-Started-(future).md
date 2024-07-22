@@ -17,7 +17,7 @@ You can then import this file to access rethinkdb everywhere in your project. Fr
 
 ## Instant Table Types
 
-rethinkdb-ts kind of already supports table types, if you pass a generic type to `.table<T>('my_table')`. But what if we could do that automatically with some centralised configuration?
+Specifying the types for data in tables is already kind of supported in rethinkdb-ts if you pass a generic type to `table<T>('my_table')`. But what if we could do that automatically with some centralised configuration? This is the original and main purpose of rethinkdb-ts-extra.
 
 ```ts
 import type { User, Post } from './types'
@@ -57,3 +57,55 @@ r.$('my_database', 'my_table')
 This works in the exact same way, and both versions can have the database omitted to target the default database (all correctly typed, of course).
 
 > By the way: if you need to change your default database, you can update the typings to match by passing the database name as the second argument to the `extra` function.
+
+## Auto Connection (and URLs)
+
+If you're obsessed with saving lines, we can start your rethinkdb connection in the `extra` function for you. The second argument of the `extra` function will accept an object of connection options, which will be validated and then passed to `r.connectPool`. You can also just pass `true`, which will default the options to connect to `localhost:28015`. These options are the same as the usual `r.connect`/`r.connectPool` options, but with an extra one, `url` - this accepts a connection URL string, which is formatted almost identically to PostgreSQL.
+
+```
+[rethinkdb:]//[user[:password]@][host][:port][/db]
+```
+
+This is mostly useful to do the following:
+
+```ts
+const r = await extra({
+  ...
+}, {
+  url: process.env.RETHINKDB_URL
+})
+```
+
+Once the promise resolves, you can be content knowing you're all ready and connected. If you'd like to use a connection URL outside of the `extra` function call (ie initialising the connection later in your code), you can pass these exact same options to the function `r.extra.connect`.
+
+> Note: if you're already using the second argument of `extra` to pass a different default db option, you can just pass this inside the connection options as 'db' (like normal) and it will still be inferred correctly.
+
+## Bonus: Explicit Resource Management!
+
+```ts
+import { extra, table } from 'rethinkdb-ts-extra'
+
+type User = {
+  id: string,
+  username: string
+}
+
+await using r = await extra({
+  mydb: {
+    users: table<User>()({})
+  }
+}, {
+  url: process.argv[2],
+  db: 'mydb'
+})
+
+await r.table('users').update(user => ({ username: user('username').downcase() })).run()
+```
+
+And it cleanly disconnects rethinkdb once it's done! That's all just a bit fancy, innit?
+
+## Read On...
+
+- Strictly typed indexes are really really cool: TODO
+- If we're writing all this configuration, why don't we automatically update the structures too? TODO
+- But how do we deal with optional vs undefined properties? TODO
