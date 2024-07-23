@@ -1,6 +1,4 @@
-> Note: this documentation applies to the 'future' version of rethinkdb-ts-extra, currently available and in development under the `/future` import path. Import statements in code snippets don't show this, but you'll need to add the `/future` suffix unless version 0.3.
-
-This library is designed to be an almost drop-in replacement for `rethinkdb-ts`. The only difference is that the `r` object is not exported, because we need to attach some types to it before we can re-export and use it throughout your project.
+This library is designed to be an *almost* drop-in replacement for `rethinkdb-ts`. The only difference is that the `r` object is not exported, because we need to attach some types to it before we can re-export and use it throughout your project.
 
 All you really need to do is call the exported `extra` function, and this will return a Promise with the `r` object, which you can use however you normally would - it's completely backwards compatible. The first argument is required, but you can pass an empty object.
 
