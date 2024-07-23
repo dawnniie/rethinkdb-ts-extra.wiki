@@ -12,7 +12,7 @@ await r.extra.sync({ log: 'actions' })
 
 By default, sync will diff the existing database layout with your configuration, and create missing databases/tables/indexes where necessary. Any actions that it performs will be returned in an `actions` property on the output, and in this example with the `log` option they will also be logged.
 
-Default behaviour for safety is to never delete anything. If you like living life on the edge, there are three options you can toggle on: `dropUnknownDatabases`, dropUnknownTables` and `dropUnknownIndexes`. Indexes is generally okay because it's not destructive, but I really recommend against the other two.
+Default behaviour for safety is to never delete anything. If you like living life on the edge, there are three options you can toggle on: `dropUnknownDatabases`, `dropUnknownTables` and `dropUnknownIndexes`. Indexes is generally okay because it's not destructive, but I really recommend against the other two.
 
 You can also set `log` to 'verbose', which is guaranteed to log stuff whenever sync runs (as opposed to 'actions', which won't log anything if no actions are performed).
 
