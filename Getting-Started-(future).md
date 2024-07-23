@@ -107,5 +107,5 @@ And it cleanly disconnects rethinkdb once it's done! That's all just a bit fancy
 ## Read On...
 
 - Strictly typed indexes are really really cool: [Secondary Indexes](https://github.com/dawnniie/rethinkdb-ts-extra/wiki/Secondary-Indexes)
-- If we're writing all this configuration, why don't we automatically update the structures too? TODO
+- If we're writing all this configuration, why don't we automatically update the structures too? [Structure Sync](https://github.com/dawnniie/rethinkdb-ts-extra/wiki/Structure-Sync)
 - But how do we deal with optional vs undefined properties? TODO
